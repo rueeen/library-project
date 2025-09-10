@@ -1,0 +1,65 @@
+{% extends 'catalogo/base.html' %}
+{% block title %}
+  Libros
+{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3">Libros</h1>
+    <a href="{% url 'libro_create' %}" class="btn btn-primary">+ Nuevo libro</a>
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-4 g-4">
+    {% for l in libros %}
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          <!-- Portada -->
+          <div class="position-relative">
+            {% if l.portada %}
+              <img src="{{ l.portada.url }}" class="card-img-top img-fluid book-cover" alt="Portada de {{ l.titulo }}" />
+            {% else %}
+              <img src="https://via.placeholder.com/300x400?text=Sin+Portada" class="card-img-top img-fluid book-cover" alt="Sin portada" />
+            {% endif %}
+
+            <!--  Etiquetas de ejemplo 
+            <span class="badge bg-danger position-absolute top-0 start-0 m-2">10% OFF</span>
+            <span class="badge bg-success position-absolute top-0 end-0 m-2">Nuevo</span>
+             -->
+          </div>
+
+          <!-- Info -->
+          <div class="card-body text-center">
+            <h6 class="card-title fw-bold mb-1"><a href="{% url 'libro_detail' l.pk %}" class="text-decoration-none text-dark">{{ l.titulo }}</a></h6>
+            <p class="text-muted small mb-2">{{ l.autor }}</p>
+            <p class="mb-1">
+              <strong>Categoría:</strong> {{ l.categoria }}
+            </p>
+            <p class="mb-1">
+              <strong>Editorial:</strong> {{ l.editorial }}
+            </p>
+            <p class="mb-1">
+              <strong>Año:</strong> {{ l.anio }}
+            </p>
+          </div>
+
+          <!-- Acciones -->
+          <div class="card-footer bg-white border-0 d-flex justify-content-between">
+            <a href="{% url 'libro_update' l.pk %}" class="btn btn-outline-primary btn-sm w-50 me-1">Editar</a>
+            <a href="{% url 'libro_delete' l.pk %}" class="btn btn-outline-danger btn-sm w-50 ms-1">Eliminar</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <p class="text-center">No hay libros.</p>
+      </div>
+    {% endfor %}
+  </div>
+
+  <style>
+    .book-cover {
+      height: 400px; /* Tamaño uniforme para todas las portadas */
+      object-fit: cover; /* Recorta para encajar sin deformar */
+    }
+  </style>
+{% endblock %}

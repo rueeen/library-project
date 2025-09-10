@@ -1,0 +1,9 @@
+{% extends "catalogo/base.html" %}
+{% block content %}
+<h1>Eliminar</h1>
+<p>¿Seguro que deseas eliminar: <strong>{{ obj }}</strong>?</p>
+<form method="post">{% csrf_token %}
+  <button type="submit">Sí, eliminar</button>
+  <a href="{% url 'libro_list' %}">Cancelar</a>
+</form>
+{% endblock %}
