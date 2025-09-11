@@ -1,7 +1,7 @@
 {% extends 'catalogo/base.html' %}
 {% block content %}
   <h1>{{ accion }} libro</h1>
-  <form method="post" enctype="multipart/form-data">
+  <form method="post" class="card p-3 shadow-sm" enctype="multipart/form-data">
     {% csrf_token %}
     {% load crispy_forms_tags %}
     {{ form|crispy }}
